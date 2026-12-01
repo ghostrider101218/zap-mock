@@ -1,0 +1,29 @@
+<header class="site-header">
+  <a class="brand" routerLink="/">Portal de comunicados</a>
+  <nav class="site-nav" aria-label="Secciones">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/comunicados" routerLinkActive="active">Comunicados</a>
+    <a routerLink="/contacto" routerLinkActive="active">Contacto</a>
+  </nav>
+  <div class="session">
+    @if (auth.session(); as session) {
+      <span>{{ session.nombre }}</span>
+      <a routerLink="/perfil">Perfil</a>
+      @if (session.rol === 'Admin') {
+        <a routerLink="/admin">Administración</a>
+      }
+      <button type="button" (click)="auth.logout()">Salir</button>
+    } @else {
+      <a routerLink="/login">Entrar</a>
+      <a routerLink="/registro">Crear cuenta</a>
+    }
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <p>Comunicados oficiales de la institución.</p>
+</footer>

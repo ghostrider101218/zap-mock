@@ -1,0 +1,33 @@
+<h1>Administración</h1>
+<p class="actions">
+  <a class="button" routerLink="/admin/nuevo">Nuevo comunicado</a>
+  <a routerLink="/admin/mensajes">Mensajes de contacto</a>
+</p>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Título</th>
+      <th>Categoría</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of items(); track item.id) {
+      <tr>
+        <td>{{ item.fechaPublicacion | date:'d MMM y' }}</td>
+        <td>{{ item.titulo }}</td>
+        <td>{{ item.categoria }}</td>
+        <td class="row-actions">
+          <a [routerLink]="['/admin', item.id, 'editar']">Editar</a>
+          <button type="button" class="danger" (click)="eliminar(item)">Eliminar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

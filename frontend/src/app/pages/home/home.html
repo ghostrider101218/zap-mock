@@ -1,0 +1,25 @@
+<section class="intro">
+  <h1>Comunicados de la institución</h1>
+  <p>Aquí se publican los avisos oficiales. Abajo están los cinco más recientes. El archivo completo, con búsqueda, está en Comunicados.</p>
+</section>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (cargando()) {
+  <p>Cargando comunicados.</p>
+} @else if (avisos().length === 0) {
+  <p>Todavía no hay comunicados publicados.</p>
+} @else {
+  <ol class="notice-list">
+    @for (aviso of avisos(); track aviso.id) {
+      <li>
+        <time class="notice-date" [attr.datetime]="aviso.fechaPublicacion">{{ aviso.fechaPublicacion | date:'d MMM y' }}</time>
+        <div>
+          <p class="meta">{{ aviso.categoria }}</p>
+          <a class="notice-title" [routerLink]="['/comunicados', aviso.id]">{{ aviso.titulo }}</a>
+          <p>{{ aviso.extracto }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+}

@@ -1,0 +1,45 @@
+<h1>Comunicados</h1>
+
+<form class="filters" [formGroup]="form" (ngSubmit)="buscar()">
+  <label>
+    Buscar
+    <input type="search" formControlName="q" maxlength="200">
+  </label>
+  <label>
+    Categoría
+    <select formControlName="categoria">
+      <option value="">Todas</option>
+      @for (categoria of categorias; track categoria) {
+        <option [value]="categoria">{{ categoria }}</option>
+      }
+    </select>
+  </label>
+  <button type="submit">Buscar</button>
+</form>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (cargando()) {
+  <p>Cargando comunicados.</p>
+} @else if (items().length === 0) {
+  <p>No hay comunicados con esos criterios.</p>
+} @else {
+  <ol class="notice-list">
+    @for (item of items(); track item.id) {
+      <li>
+        <time class="notice-date" [attr.datetime]="item.fechaPublicacion">{{ item.fechaPublicacion | date:'d MMM y' }}</time>
+        <div>
+          <p class="meta">{{ item.categoria }}. Publicado por {{ item.autorNombre }}.</p>
+          <a class="notice-title" [routerLink]="['/comunicados', item.id]">{{ item.titulo }}</a>
+          <p>{{ item.extracto }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <nav class="pager" aria-label="Páginas">
+    <button type="button" class="quiet" [disabled]="page() <= 1" (click)="ir(page() - 1)">Anterior</button>
+    <span>Página {{ page() }} de {{ paginas }}</span>
+    <button type="button" class="quiet" [disabled]="page() >= paginas" (click)="ir(page() + 1)">Siguiente</button>
+  </nav>
+}

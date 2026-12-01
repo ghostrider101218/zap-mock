@@ -1,0 +1,32 @@
+<h1>Contacto</h1>
+<p>Escriba a la institución. El mensaje queda registrado para que el equipo lo revise.</p>
+
+@if (enviado()) {
+  <p class="ok">Mensaje enviado.</p>
+}
+
+<form class="form" [formGroup]="form" (ngSubmit)="enviar()">
+  <label>
+    Nombre
+    <input type="text" formControlName="nombre" maxlength="100" autocomplete="name">
+  </label>
+  <label>
+    Correo
+    <input type="email" formControlName="correo" maxlength="200" autocomplete="email">
+  </label>
+  <label>
+    Asunto
+    <input type="text" formControlName="asunto" maxlength="150">
+  </label>
+  <label>
+    Mensaje
+    <textarea formControlName="mensaje" maxlength="2000" rows="6"></textarea>
+  </label>
+  @if (form.invalid && form.touched) {
+    <p class="error">Complete los campos. El mensaje admite hasta 2000 caracteres.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <button type="submit">Enviar mensaje</button>
+</form>

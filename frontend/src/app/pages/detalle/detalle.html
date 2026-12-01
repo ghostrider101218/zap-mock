@@ -1,0 +1,44 @@
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (comunicado(); as aviso) {
+  <article class="sheet document">
+    <p class="meta">{{ aviso.categoria }}</p>
+    <h1>{{ aviso.titulo }}</h1>
+    <p class="meta">Publicado el {{ aviso.fechaPublicacion | date:'d MMM y, HH:mm' }} por {{ aviso.autorNombre }}.</p>
+    <p class="body">{{ aviso.contenido }}</p>
+  </article>
+
+  <section class="comments">
+    <h2>Comentarios</h2>
+    @if (aviso.comentarios.length === 0) {
+      <p>Nadie ha comentado este comunicado.</p>
+    } @else {
+      <ol class="comment-list">
+        @for (comentario of aviso.comentarios; track comentario.id) {
+          <li>
+            <p class="meta">{{ comentario.autorNombre }}, {{ comentario.fecha | date:'d MMM y, HH:mm' }}</p>
+            <p class="body">{{ comentario.texto }}</p>
+          </li>
+        }
+      </ol>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <form [formGroup]="form" (ngSubmit)="publicar()">
+        <label>
+          Su comentario
+          <textarea formControlName="texto" maxlength="1000" rows="4"></textarea>
+        </label>
+        @if (form.controls.texto.touched && form.controls.texto.invalid) {
+          <p class="error">Escriba un comentario de hasta 1000 caracteres.</p>
+        }
+        @if (comentarioError()) {
+          <p class="error">{{ comentarioError() }}</p>
+        }
+        <button type="submit">Publicar comentario</button>
+      </form>
+    } @else {
+      <p><a routerLink="/login">Entre</a> para comentar.</p>
+    }
+  </section>
+}

@@ -1,0 +1,19 @@
+<h1>Entrar</h1>
+<form class="form" [formGroup]="form" (ngSubmit)="entrar()">
+  <label>
+    Correo
+    <input type="email" formControlName="correo" autocomplete="username" maxlength="200">
+  </label>
+  <label>
+    Contraseña
+    <input type="password" formControlName="password" autocomplete="current-password" maxlength="100">
+  </label>
+  @if (form.invalid && form.touched) {
+    <p class="error">Revise el correo y la contraseña.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <button type="submit">Entrar</button>
+</form>
+<p>¿No tiene cuenta? <a routerLink="/registro">Crear cuenta</a></p>

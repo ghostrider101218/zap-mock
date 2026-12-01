@@ -1,0 +1,29 @@
+<h1>Crear cuenta</h1>
+<form class="form" [formGroup]="form" (ngSubmit)="crear()">
+  <label>
+    Nombre
+    <input type="text" formControlName="nombre" autocomplete="name" maxlength="100">
+  </label>
+  @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+    <p class="error">El nombre debe tener entre 2 y 100 caracteres.</p>
+  }
+  <label>
+    Correo
+    <input type="email" formControlName="correo" autocomplete="email" maxlength="200">
+  </label>
+  @if (form.controls.correo.touched && form.controls.correo.invalid) {
+    <p class="error">Escriba un correo válido.</p>
+  }
+  <label>
+    Contraseña
+    <input type="password" formControlName="password" autocomplete="new-password" maxlength="100">
+  </label>
+  @if (form.controls.password.touched && form.controls.password.invalid) {
+    <p class="error">La contraseña debe tener entre 8 y 100 caracteres.</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <button type="submit">Crear cuenta</button>
+</form>
+<p>¿Ya tiene cuenta? <a routerLink="/login">Entrar</a></p>

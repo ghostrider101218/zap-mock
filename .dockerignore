@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.angular
+**/bin
+**/obj
+.git
+.env
+**/*.user
+**/TestResults

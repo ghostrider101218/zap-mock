@@ -1,0 +1,29 @@
+<h1>Mensajes de contacto</h1>
+<p><a routerLink="/admin">Volver al listado</a></p>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (mensajes().length === 0) {
+  <p>No hay mensajes recibidos.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>De</th>
+        <th>Asunto</th>
+        <th>Mensaje</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (mensaje of mensajes(); track mensaje.id) {
+        <tr>
+          <td>{{ mensaje.fecha | date:'d MMM y, HH:mm' }}</td>
+          <td>{{ mensaje.nombre }}<br>{{ mensaje.correo }}</td>
+          <td>{{ mensaje.asunto }}</td>
+          <td class="body">{{ mensaje.mensaje }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,190 @@
+:root {
+  --ink: #17324d;
+  --paper: #eef3f6;
+  --sheet: #ffffff;
+  --teal: #1f5f78;
+  --muted: #52616b;
+  --line: #d3dee6;
+  --danger: #8c2f2f;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+}
+
+h1, h2, .brand, .notice-title, .notice-date {
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+h2 { font-size: 1.4rem; margin: 0 0 0.75rem; }
+
+a { color: var(--teal); }
+a:hover { text-decoration-thickness: 2px; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  background: var(--ink);
+  color: #f4f8fb;
+  padding: 0.9rem 1.25rem;
+}
+
+.site-header a { color: inherit; text-decoration: none; }
+.site-header a.active { text-decoration: underline; text-underline-offset: 0.3rem; }
+
+.brand {
+  font-size: 1.35rem;
+  margin-right: auto;
+}
+
+.site-nav, .session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.site-header button {
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 0.2rem 0.65rem;
+}
+
+main {
+  width: min(70rem, calc(100% - 2rem));
+  margin: 2rem auto 3rem;
+}
+
+.intro { max-width: 40rem; }
+
+.notice-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.notice-list li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.35rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.notice-date { color: var(--muted); margin: 0.15rem 0 0; }
+.notice-title { font-size: 1.25rem; color: var(--ink); }
+.meta { color: var(--muted); margin: 0 0 0.35rem; }
+
+.sheet {
+  background: var(--sheet);
+  border-left: 4px solid var(--teal);
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.document { max-width: 66ch; }
+.body { white-space: pre-wrap; }
+
+.comments { margin-top: 2rem; max-width: 66ch; }
+.comment-list { list-style: none; padding: 0; margin: 0; }
+.comment-list li {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.form label, .filters label { display: block; margin-top: 0.85rem; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+input, select, textarea {
+  display: block;
+  width: min(32rem, 100%);
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #8ea3b3;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+textarea { min-height: 8rem; width: min(40rem, 100%); }
+
+button, .button {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--teal);
+  color: white;
+  border: 0;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: default; }
+button.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button.danger { background: var(--danger); margin-top: 0; }
+.filters button { margin-top: 0; }
+
+.actions { display: flex; gap: 1rem; align-items: center; }
+.actions .button { margin-top: 0; }
+
+.error { color: var(--danger); }
+.ok { color: var(--teal); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 1rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.row-actions { display: flex; gap: 0.75rem; align-items: center; white-space: nowrap; }
+.row-actions button { margin-top: 0; }
+
+.pager {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 2rem;
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .notice-list li { grid-template-columns: 1fr; }
+  .brand { margin-right: 0; width: 100%; }
+  table { display: block; overflow-x: auto; }
+}

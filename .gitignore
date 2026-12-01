@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+.env
+.vs/
+.idea/
+*.user
+TestResults/
+npm-debug.log*

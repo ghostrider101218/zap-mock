@@ -1,0 +1,30 @@
+<h1>Perfil</h1>
+@if (correo()) {
+  <p class="meta">Correo: {{ correo() }}</p>
+}
+
+<form class="form" [formGroup]="form" (ngSubmit)="guardar()">
+  <label>
+    Nombre
+    <input type="text" formControlName="nombre" maxlength="100" autocomplete="name">
+  </label>
+  @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+    <p class="error">El nombre debe tener entre 2 y 100 caracteres.</p>
+  }
+  <label>
+    Contraseña actual
+    <input type="password" formControlName="passwordActual" maxlength="100" autocomplete="current-password">
+  </label>
+  <label>
+    Contraseña nueva
+    <input type="password" formControlName="passwordNueva" maxlength="100" autocomplete="new-password">
+  </label>
+  <p class="meta">Deje la contraseña nueva en blanco si solo quiere cambiar el nombre.</p>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  @if (ok()) {
+    <p class="ok">{{ ok() }}</p>
+  }
+  <button type="submit">Guardar cambios</button>
+</form>
